@@ -1,0 +1,4 @@
+- [PR branches start from upstream/master](pr-branches-start-from-upstream-master.md) — one branch per change, no fork-only commits or environment workarounds
+- [Native build needs current-dir exe lookup](native-build-needs-current-dir-exe-lookup.md) — unset NoDefaultCurrentDirectoryInExePath to build src\native
+- [RecentRepoSplitter tests need TEMP under profile](recent-repo-splitter-tests-need-temp-under-profile.md) — 2 environmental failures under Claude Code's TEMP
+- [Full test suite cost and windows](full-test-suite-cost-and-windows.md) — ~15 min, UI.IntegrationTests 12 min with windows; filter instead
