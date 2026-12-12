@@ -23,9 +23,11 @@ added 2026-12-12; `origin` is his fork `mlidbom/gitextensions`). Decided with hi
 
 The main checkout must not switch to a PR branch: `.aigents`, this memory included, exists only on our master.
 
-Upstream's rules (CONTRIBUTING.md and the PR template):
-- open an issue before the PR unless one already exists;
-- sign the Developer Certificate of Origin with the first PR;
+Upstream's rules (CONTRIBUTING.md and the PR template), and what Magnus decided about them:
+- open an issue before the PR unless one already exists; skipped for a small test-only PR, as upstream's #13431 was,
+  with Magnus's go;
+- sign the Developer Certificate of Origin with the first PR: done, Magnus's line in `contributors.txt` went with
+  PR #13523 (2026-12-12);
 - fill in the template, with before and after screenshots at 150% or 200% scaling for UI changes;
 - they usually squash-merge.
 

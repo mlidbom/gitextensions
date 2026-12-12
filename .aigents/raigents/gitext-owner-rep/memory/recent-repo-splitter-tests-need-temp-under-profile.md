@@ -1,6 +1,6 @@
 ---
 name: recent-repo-splitter-tests-need-temp-under-profile
-description: Two RecentRepoSplitterTests failed under Claude Code because they assumed TEMP is under %USERPROFILE%\AppData; fixed on our master, PR to upstream in progress
+description: Two RecentRepoSplitterTests failed under Claude Code because they assumed TEMP is under %USERPROFILE%\AppData; fixed on our master, upstream PR #13523
 metadata:
   type: project
   originSessionId: 9af34b88-acc6-4e6b-bd1e-fe8d4ee9c9ae
@@ -14,6 +14,7 @@ Claude Code's `C:\Dev\AgentTMP\<id>` is.
 
 On our master, commit `8c607e97d` (2026-12-12) builds the path from the user profile instead
 (`%USERPROFILE%\AppData\Local\Temp\…`), a one-line change Magnus chose as the minimal fix. It is our first upstream PR,
+https://github.com/gitextensions/gitextensions/pull/13523 (opened 2026-12-12, branch `test/recent-repo-splitter-temp`),
 tracked on topic e7ab06bae3d74e14ba563d6941319bfe.
 
 Found along the way: the tests don't need the folder on disk, since the code only reads the path string; Magnus
