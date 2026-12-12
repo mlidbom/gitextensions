@@ -4,3 +4,4 @@
 - [Full test suite cost and windows](full-test-suite-cost-and-windows.md) — ~15 min, UI.IntegrationTests 12 min with windows; filter instead
 - [No diffs on topics: show code in the code](no-diffs-on-topics-show-code-in-the-code.md) — make the change, name branch, worktree, file and line
 - [Our build is Magnus's daily Git Extensions](our-build-is-magnus-daily-git-extensions.md) — Update-OurGitExtensions.ps1 deploys it and points Explorer at it; redeploy after changes
+- [C# files need a UTF-8 BOM](csharp-files-need-a-utf8-bom.md) — .editorconfig requires it; Write creates files without one
