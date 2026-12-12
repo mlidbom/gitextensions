@@ -4,7 +4,7 @@ description: Work happens on our master in Magnus's checkout; upstream-bound com
 metadata:
   type: project
   originSessionId: 9af34b88-acc6-4e6b-bd1e-fe8d4ee9c9ae
-  modified: 2026-12-12T18:16:21.531Z
+  modified: 2026-12-12T20:06:48.510Z
 ---
 
 Magnus plans polish changes submitted as pull requests to upstream, `gitextensions/gitextensions` (remote `upstream`,
@@ -20,6 +20,12 @@ added 2026-12-12; `origin` is his fork `mlidbom/gitextensions`). Decided with hi
   opened from there. Review fixes: a new commit on master, replayed onto the PR branch the same way.
 - **Now and then, merge `upstream/master` into our master.** Changes upstream has merged arrive as the same edits and
   merge cleanly. A `local:` commit can conflict where upstream changed the same lines.
+
+Screenshots for a PR description live on the fork's images-only branch `pr-assets` (one folder per PR), linked as
+`https://raw.githubusercontent.com/mlidbom/gitextensions/pr-assets/<folder>/<file>.png`; `gh` can't upload images.
+Keep the branch, or the images in merged PRs break. Add to it without a checkout: `git hash-object -w --no-filters`,
+`git mktree`, `git commit-tree -p pr-assets`, `git update-ref`, push. Crop screenshots to the dialog first, so nothing
+of the windows behind it shows.
 
 The main checkout must not switch to a PR branch: `.aigents`, this memory included, exists only on our master.
 
