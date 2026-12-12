@@ -1,20 +1,23 @@
 ---
 name: recent-repo-splitter-tests-need-temp-under-profile
-description: Two RecentRepoSplitterTests fail under Claude Code because they assume TEMP is under %USERPROFILE%\AppData
+description: Two RecentRepoSplitterTests failed under Claude Code because they assumed TEMP is under %USERPROFILE%\AppData; fixed on our master, PR to upstream in progress
 metadata:
   type: project
   originSessionId: 9af34b88-acc6-4e6b-bd1e-fe8d4ee9c9ae
-  modified: 2026-12-12T17:54:30.110Z
+  modified: 2026-12-12T18:16:31.134Z
 ---
 
 `GitCommands.Tests` `RecentRepoSplitterTests.SplitRecentRepos_Should_not_shorten_but_handle_user_folder_as_caption` and
-`..._Should_display_middle_dots_in_caption` build their repo path from `Path.GetTempPath()` and expect the caption to
-start with `~\AppData`. Claude Code points TEMP at `C:\Dev\AgentTMP\<id>`, so both tests fail in an aigent's run. This
-is not a regression.
+`..._Should_display_middle_dots_in_caption` test that a repo under the user profile shows as `~\…`. Upstream builds
+their repo path from `Path.GetTempPath()` and expects `~\AppData`, so they fail where TEMP is outside the profile, as
+Claude Code's `C:\Dev\AgentTMP\<id>` is.
 
-**Why:** seen in the first full suite run on 2026-12-12. With `TEMP`/`TMP` set to `%LOCALAPPDATA%\Temp`, all 28 tests
-in the fixture pass.
+On our master, commit `8c607e97d` (2026-12-12) builds the path from the user profile instead
+(`%USERPROFILE%\AppData\Local\Temp\…`), a one-line change Magnus chose as the minimal fix. It is our first upstream PR,
+tracked on topic e7ab06bae3d74e14ba563d6941319bfe.
 
-**How to apply:** when only these two fail, they're environmental. Rerun with TEMP and TMP under `%LOCALAPPDATA%\Temp`
-to confirm. Making the tests independent of TEMP would be a fair upstream PR of its own, but only if Magnus wants it;
-see [[pr-branches-start-from-upstream-master]].
+Found along the way: the tests don't need the folder on disk, since the code only reads the path string; Magnus
+preferred the minimal change over dropping the `Directory.CreateDirectory`.
+
+**How to apply:** on a checkout without the fix, these two failing alone are environmental; rerun with TEMP and TMP
+under `%LOCALAPPDATA%\Temp` to confirm.

@@ -1,20 +1,27 @@
 ---
 name: pr-branches-start-from-upstream-master
-description: Polish PRs to gitextensions/gitextensions branch from upstream/master, one per change; fork-only commits and environment workarounds stay out of them
+description: Work happens on our master in Magnus's checkout; upstream-bound commits are copied with git replay onto PR branches from upstream/master; local-only commits stay
 metadata:
   type: project
   originSessionId: 9af34b88-acc6-4e6b-bd1e-fe8d4ee9c9ae
-  modified: 2026-12-12T17:56:53.756Z
+  modified: 2026-12-12T18:16:21.531Z
 ---
 
 Magnus plans polish changes submitted as pull requests to upstream, `gitextensions/gitextensions` (remote `upstream`,
-added 2026-12-12; `origin` is his fork `mlidbom/gitextensions`). The fork's `master` carries commits upstream will
-never take, starting with `b3d428609`, the `.aigents` folder. So each PR branch starts from `upstream/master`, one
-branch per change, and nothing aigent-only or environment-only goes into it.
+added 2026-12-12; `origin` is his fork `mlidbom/gitextensions`). Decided with him on 2026-12-12:
 
-Fixes for problems that only show up under Claude Code, such as [[native-build-needs-current-dir-exe-lookup]] and
-[[recent-repo-splitter-tests-need-temp-under-profile]], stay local workarounds: Magnus suspected upstream wouldn't
-welcome changes to its build process (2026-12-12), and I agreed.
+- **All work happens on our `master`, in the main checkout `C:\Dev\gitextensions`,** which his IDE has open. No
+  worktree per change: he wants to see changes there.
+- **Each change is its own commit.** Upstream-bound commits use upstream's conventional style (`test: …`, `fix: …`)
+  and must not depend on local-only commits. Local-only commits start with `local:` and are never sent upstream, such
+  as the native build fix for [[native-build-needs-current-dir-exe-lookup]].
+- **A PR branch is made without any checkout:** `git fetch upstream master`, then
+  `git replay --onto upstream/master --ref refs/heads/<pr-branch> <commit>~1..<commit>`, pushed to `origin`, the PR
+  opened from there. Review fixes: a new commit on master, replayed onto the PR branch the same way.
+- **Now and then, merge `upstream/master` into our master.** Changes upstream has merged arrive as the same edits and
+  merge cleanly. A `local:` commit can conflict where upstream changed the same lines.
+
+The main checkout must not switch to a PR branch: `.aigents`, this memory included, exists only on our master.
 
 Upstream's rules (CONTRIBUTING.md and the PR template):
 - open an issue before the PR unless one already exists;
@@ -22,10 +29,9 @@ Upstream's rules (CONTRIBUTING.md and the PR template):
 - fill in the template, with before and after screenshots at 150% or 200% scaling for UI changes;
 - they usually squash-merge.
 
-**Why:** a PR branched from the fork's master would drag the fork-only commits along, and unrelated changes make a PR
-harder to review and less likely to be merged.
+**Why:** Magnus asked whether every tiny change really needs a new worktree away from his IDE, and wanted local things
+working sanely without constant workarounds, with only what we choose transplanted onto PR branches.
 
-**How to apply:** `git fetch upstream master`, then branch from `upstream/master`. A haigent given PR work gets
-`branched_from: upstream/master` in `start_aigent`, since it would otherwise branch from our master. Now and then, merge
-`upstream/master` into our master to keep it current. Test with the build plus the
-affected test project; leave UI.IntegrationTests to upstream's CI on the PR, see [[full-test-suite-cost-and-windows]].
+**How to apply:** a haigent given PR work works on master too, or gets `branched_from: upstream/master` only when
+Magnus wants it kept off our master. Test with the build plus the affected test project; leave UI.IntegrationTests to
+upstream's CI on the PR, see [[full-test-suite-cost-and-windows]].

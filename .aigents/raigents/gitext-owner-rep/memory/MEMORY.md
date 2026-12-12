@@ -1,5 +1,5 @@
-- [PR branches start from upstream/master](pr-branches-start-from-upstream-master.md) — one branch per change, no fork-only commits or environment workarounds
-- [Native build needs current-dir exe lookup](native-build-needs-current-dir-exe-lookup.md) — unset NoDefaultCurrentDirectoryInExePath to build src\native
-- [RecentRepoSplitter tests need TEMP under profile](recent-repo-splitter-tests-need-temp-under-profile.md) — 2 environmental failures under Claude Code's TEMP
+- [Work on master, replay onto PR branches](pr-branches-start-from-upstream-master.md) — changes as commits on master in Magnus's checkout; git replay to upstream PR branches; `local:` commits stay
+- [Native build needs current-dir exe lookup](native-build-needs-current-dir-exe-lookup.md) — fixed on our master by a local commit; elsewhere unset NoDefaultCurrentDirectoryInExePath
+- [RecentRepoSplitter tests need TEMP under profile](recent-repo-splitter-tests-need-temp-under-profile.md) — fixed on our master; first upstream PR
 - [Full test suite cost and windows](full-test-suite-cost-and-windows.md) — ~15 min, UI.IntegrationTests 12 min with windows; filter instead
 - [No diffs on topics: show code in the code](no-diffs-on-topics-show-code-in-the-code.md) — make the change, name branch, worktree, file and line
