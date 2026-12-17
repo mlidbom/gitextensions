@@ -18,6 +18,10 @@ Learned from our first upstream PRs, #13523 (merged 2026-12-13) and #13526 (work
   than reuse the revision grid's quick search.
 - **Tests must not assume Windows silently:** mark Windows-specific ones `[Platform(Include = "Win")]`, or make them
   platform-aware. RussKie asked this of #13523.
+- **A `TestAccessor` is a `readonly struct` with a primary constructor,** and its members keep the controls' own names,
+  such as `txtWorktreeFilter`. mstv asked this of #13526.
+- **Taking code out of a PR means rereading its whole description,** test section included. After #13526's revert it
+  still claimed the removed behaviour; Copilot reviewed against that, and mstv had to correct it.
 - **Copilot's review comments can be wrong or against policy:** its case-insensitivity suggestion was reverted at
   mstv's word, and its "missing using" claim was false. Check each one; answer the wrong ones with the reason.
 - **SonarCloud** flags `Path.GetTempPath()` in tests (publicly writable folder), and swapped arguments (S2234) even
