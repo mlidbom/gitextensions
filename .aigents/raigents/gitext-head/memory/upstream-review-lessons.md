@@ -26,6 +26,7 @@ Learned from our first upstream PRs, #13523 (merged 2026-12-13) and #13526 (work
   mstv's word, and its "missing using" claim was false. Check each one; answer the wrong ones with the reason.
 - **SonarCloud** flags `Path.GetTempPath()` in tests (publicly writable folder), and swapped arguments (S2234) even
   when deliberate. Its "nullable warnings are disabled here" (S8970) findings are false: nullable is on repo-wide.
-- **CLA:** Magnus's sign-off is in upstream's `contributors.txt` since #13523; the CLA check passes from now on.
+- **CLA:** Magnus's sign-off is in upstream's `contributors.txt` since #13523, as `mlidbom`. Whether it covers PRs from
+  `mlidbom-bot`, and whether the CLA check passes for them, is unknown.
 
 **How to apply:** check new work against these before opening a PR; see [[pr-branches-start-from-upstream-master]].
