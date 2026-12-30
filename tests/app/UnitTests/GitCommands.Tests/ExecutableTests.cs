@@ -190,6 +190,35 @@ public sealed class ExecutableTests
     }
 
     [Test]
+    [Platform(Include = "Win")]
+    public async Task Dispose_should_kill_only_suspended_children_on_cancellation()
+    {
+        const string pingArguments = "-n 60 127.0.0.1";
+        TimeSpan exitTimeout = TimeSpan.FromSeconds(10);
+        using CancellationTokenSource cts = new();
+        IExecutable executable = new Executable("ping.exe");
+        using IProcess process = executable.Start(pingArguments, cancellationToken: cts.Token);
+        using Process nativeProcess = Process.GetProcessById(CommandLog.Commands.Last().ProcessId.GetValueOrDefault());
+
+        // Same state as if the process was killed between creating and resuming its child
+        using Process runningChild = ChildProcess.Start(nativeProcess, $"ping.exe {pingArguments}", suspended: false);
+        using Process suspendedChild = ChildProcess.Start(nativeProcess, $"ping.exe {pingArguments}", suspended: true);
+        try
+        {
+            await cts.CancelAsync();
+            process.Dispose();
+
+            suspendedChild.WaitForExit(exitTimeout).Should().BeTrue();
+            runningChild.HasExited.Should().BeFalse();
+        }
+        finally
+        {
+            suspendedChild.Kill();
+            runningChild.Kill();
+        }
+    }
+
+    [Test]
     public async Task WaitForProcessExitAsync_shall_return_latest_after_timeout()
     {
         TimeSpan halfRuntime = TimeSpan.FromSeconds(3);

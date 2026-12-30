@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
+using System.Runtime.Versioning;
 using System.Text;
+using GitCommands.Git.Extensions;
 using GitCommands.Logging;
 using GitExtensions.Extensibility;
 using GitUI;
@@ -373,6 +375,11 @@ public sealed class Executable : IExecutable
                         {
                             // Directly kill the process because Ctrl+C does not reach the git process how we start it
                             _process.Kill();
+                            if (OperatingSystem.IsWindows())
+                            {
+                                // This defers disposing the process, which keeps its id from being reused
+                                _processExitTask = Task.Run(KillSuspendedChildrenAsync);
+                            }
 
                             OperationCanceledException ex = new("Process killed");
                             _logOperation.LogProcessEnd(ex);
@@ -396,6 +403,25 @@ public sealed class Executable : IExecutable
             }
 
             _ = DisposeResourcesAsync();
+        }
+
+        /// <summary>
+        ///  Kills the actual git process if the git.exe wrapper was killed after creating but before resuming it.
+        ///  A running git process is not killed because it could leave its index.lock behind.
+        /// </summary>
+        [SupportedOSPlatform("windows")]
+        private async Task KillSuspendedChildrenAsync()
+        {
+            try
+            {
+                // A suspended child can still be resumed and further children can be created until the process has exited
+                await _process.WaitForExitAsync().ConfigureAwait(continueOnCapturedContext: false);
+                _process.KillSuspendedChildren();
+            }
+            catch (Exception ex)
+            {
+                Trace.WriteLine(ex);
+            }
         }
 
         private async Task DisposeResourcesAsync()
